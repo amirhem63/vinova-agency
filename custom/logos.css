@@ -1,0 +1,27 @@
+/* Logo strip under the hero — same cells (280×200, white, 1px grey dividers) and grey logos as the live ticker */
+.vn-logos-hidden { display: none !important; }
+
+.vn-logos { position: relative; z-index: 2; width: 100%; overflow: hidden; background: #e0e0e0; border-bottom: 1px solid #e0e0e0; }
+.vn-logos-rail { display: flex; width: max-content; animation: vnLogos 70s linear infinite; }
+.vn-logos:hover .vn-logos-rail { animation-play-state: paused; }
+html[dir="rtl"] .vn-logos-rail { animation-direction: reverse; }
+@keyframes vnLogos { to { transform: translateX(-50%); } }
+
+.vn-logos-track { display: flex; gap: 1px; margin: 0; padding: 0 1px 0 0; list-style: none; }
+.vn-logos-cell {
+  width: 280px; height: 200px; flex: 0 0 auto; background: #fff;
+  display: flex; align-items: center; justify-content: center;
+}
+.vn-logos-cell img { display: block; width: auto; height: var(--h, 30px); max-width: 150px; object-fit: contain; }
+.vn-logos-cell img.vn-logos-box { width: 116px; height: 80px; }
+
+@media (max-width: 809px) {
+  .vn-logos-cell { height: 160px; }
+  .vn-logos-cell img { height: calc(var(--h, 30px) * 0.8); max-width: 120px; }
+  .vn-logos-cell img.vn-logos-box { width: 93px; height: 64px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vn-logos-rail { animation: none; }
+  .vn-logos { overflow-x: auto; }
+}

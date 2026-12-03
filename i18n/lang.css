@@ -1,0 +1,58 @@
+/* Vinova language switch + Farsi typography.
+   Vazirmatn (SIL OFL 1.1) is limited to Persian/Arabic code points, so Latin
+   text keeps the site's own fonts. */
+@font-face {
+  font-family: 'Vinova Fa';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('fonts/vazirmatn-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+/* Hide the page briefly on Farsi so English doesn't flash before translation */
+html.lang-fa-pending body { opacity: 0; }
+html.lang-fa body { transition: opacity 0.35s ease; }
+
+/* Translated text: Persian font, no negative tracking (it breaks letter joining), right-to-left */
+html.lang-fa .vn-fa {
+  font-family: 'Vinova Fa', var(--framer-font-family, 'Inter'), sans-serif !important;
+  letter-spacing: 0 !important;
+  direction: rtl;
+  unicode-bidi: plaintext;
+}
+html.lang-fa .framer-text:has(> .vn-fa), html.lang-fa .framer-text.vn-fa {
+  text-align: right;
+  --framer-text-alignment: right;
+}
+html.lang-fa input.vn-fa, html.lang-fa textarea.vn-fa { text-align: right !important; direction: rtl; font-family: 'Vinova Fa', var(--framer-font-family, 'Inter'), sans-serif !important; }
+
+/* ── The switch button (style of the supplied sample: outlined, rounded, globe + label) ── */
+.vn-lang-wrap { display: flex; pointer-events: auto; }
+.vn-lang-wrap--footer { margin-top: 24px; }
+.vn-lang-wrap--menu { margin-bottom: 20px; }
+
+.vn-lang-switch {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 9px 18px; border-radius: 8px; border: 1.5px solid currentColor;
+  font-family: 'Vinova Fa', 'Inter', sans-serif; font-size: 16px; font-weight: 500; line-height: 1;
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+.vn-lang-switch svg { flex-shrink: 0; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.vn-lang-switch:hover svg { transform: rotate(180deg); }
+.vn-lang-switch:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.vn-lang-switch[lang="en"] { font-family: 'Inter', sans-serif; }
+
+.vn-lang-switch--footer { color: rgb(12, 12, 12); }
+.vn-lang-switch--footer:hover { background: rgb(12, 12, 12); color: #fff; }
+.vn-lang-switch--menu { color: #fff; }
+.vn-lang-switch--menu:hover { background: #fff; color: #925fbf; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.lang-fa body { transition: none; }
+  .vn-lang-switch svg { transition: none; }
+}
+
+/* Newsletter field: its arrow button stays on the right, so keep the Farsi placeholder clear of it */
+html.lang-fa input[placeholder="ایمیل"] { padding-right: 44px !important; }

@@ -1,0 +1,43 @@
+/* Homepage "About" block — replaces "Let's talk / Vinova helps you to increase online sales…" */
+
+/* Hide the original content of that section, keep the section itself */
+section[data-framer-name="Numbers"].vn-about-host > *:not(.vn-about) { display: none !important; }
+section[data-framer-name="Numbers"].vn-about-host { height: auto !important; }
+@media (min-width: 810px) {
+  section[data-framer-name="Numbers"].vn-about-host { padding-top: 120px !important; padding-bottom: 96px !important; }
+}
+
+.vn-about {
+  box-sizing: border-box; width: 100%; max-width: 1360px; margin: 0 auto;
+  padding: clamp(20px, 3vw, 40px) clamp(20px, 5vw, 80px);
+  display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(32px, 5vw, 72px); align-items: start;
+  font-family: 'Inter', 'Vinova Fa', sans-serif; color: #0b1629;
+}
+.vn-about-eyebrow { font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #5b3fc8; margin: 0 0 18px; }
+.vn-about-title { font-size: clamp(34px, 3.6vw, 56px); font-weight: 700; line-height: 1.12; letter-spacing: -0.01em; margin: 0 0 24px; color: #0b1629; }
+.vn-about-body { font-size: clamp(16px, 1.3vw, 20px); line-height: 1.7; color: #5d6472; margin: 0 0 36px; max-width: 640px; }
+.vn-about-note {
+  font-size: clamp(14px, 1.05vw, 16px); line-height: 1.75; color: #5d6472; margin: 0;
+  padding-left: 20px; border-left: 3px solid #e3e4e8; max-width: 560px;
+}
+.vn-about-media { margin: 0; }
+.vn-about-image { aspect-ratio: 3 / 2; border-radius: 14px; background: #d9d9d9; overflow: hidden; }
+.vn-about-image img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 30%; display: block; }
+.vn-about-caption { text-align: center; font-style: italic; font-size: 15px; color: #5d6472; margin-top: 18px; }
+
+/* Motion in the production site's style: fade up when scrolled into view */
+.vn-about [data-vn-reveal] { opacity: 0; transform: translateY(40px); transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+.vn-about [data-vn-reveal].is-in { opacity: 1; transform: none; }
+.vn-about-media[data-vn-reveal] { transition-delay: 0.15s; }
+
+/* Farsi */
+html[dir="rtl"] .vn-about-eyebrow, html[dir="rtl"] .vn-about-title { letter-spacing: 0; }
+html[dir="rtl"] .vn-about-title { line-height: 1.4; }
+html[dir="rtl"] .vn-about-note { padding-left: 0; border-left: 0; padding-right: 20px; border-right: 3px solid #e3e4e8; }
+
+@media (max-width: 809px) {
+  .vn-about { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vn-about [data-vn-reveal] { opacity: 1; transform: none; transition: none; }
+}

@@ -1,0 +1,62 @@
+/* "Where we help" in the production Services section style (measured from the live site):
+   navy #0b162a, Inter 500 tight display lines, dim inactive lines, active line white and
+   nudged 16px, numbers {01} with purple #925fbf braces when active. */
+
+section[data-framer-name="Services"].vn-help-host > *:not(.vn-help) { display: none !important; }
+section[data-framer-name="Services"].vn-help-host { height: auto !important; }
+
+.vn-help {
+  box-sizing: border-box; width: 100%; padding: 40px 36px 71px; color: #fff;
+  font-family: 'Inter', 'Vinova Fa', sans-serif; background: #0b162a;
+}
+.vn-help-bar { display: flex; justify-content: space-between; align-items: flex-start; }
+.vn-help-logo { font-family: 'Bebas Neue', 'Inter', sans-serif; font-size: 50px; line-height: 0.85; letter-spacing: -2px; }
+.vn-help-logo sup { font-size: 18px; letter-spacing: 0; margin-left: 4px; vertical-align: top; position: relative; top: -2px; }
+.vn-help-label { display: inline-flex; align-items: flex-start; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: -0.04em; text-transform: uppercase; }
+.vn-help-corner { width: 7px; height: 7px; border-top: 1.5px solid #925fbf; border-right: 1.5px solid #925fbf; margin-top: 3px; }
+
+.vn-help-heading { font-size: clamp(36px, 4.2vw, 64px); font-weight: 600; letter-spacing: -0.05em; line-height: 1.05; margin: clamp(48px, 7vw, 96px) 0 clamp(24px, 3vw, 40px); color: #fff; }
+
+.vn-help-list { list-style: none; margin: 0; padding: 0; }
+.vn-help-item { padding: 30px 0 34px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); cursor: default; }
+.vn-help-item-head { display: flex; align-items: flex-start; gap: 20px;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.vn-help-title {
+  margin: 0; font-size: clamp(24px, 2.9vw, 42px); font-weight: 500; letter-spacing: -0.05em; line-height: 1.12;
+  color: rgba(255, 255, 255, 0.16); transition: color 0.5s ease; max-width: 34ch;
+}
+.vn-help-num { display: inline-flex; gap: 4px; font-size: 16px; font-weight: 700; letter-spacing: -0.05em; padding-top: 4px; white-space: nowrap; transition: font-size 0.4s ease; }
+.vn-help-brace { color: rgba(255, 255, 255, 0.2); transition: color 0.4s ease; }
+.vn-help-n { color: rgba(255, 255, 255, 0.4); transition: color 0.4s ease; }
+.vn-help-body {
+  margin: 14px 0 0; max-width: 640px; font-size: clamp(15px, 1.25vw, 19px); line-height: 1.6;
+  color: rgba(255, 255, 255, 0.16); transition: color 0.5s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Active line */
+.vn-help-item.is-active .vn-help-item-head, .vn-help-item.is-active .vn-help-body { transform: translateX(16px); }
+.vn-help-item.is-active .vn-help-title { color: #fff; }
+.vn-help-item.is-active .vn-help-body { color: rgba(255, 255, 255, 0.72); }
+.vn-help-item.is-active .vn-help-num { font-size: 20px; }
+.vn-help-item.is-active .vn-help-brace { color: #925fbf; }
+.vn-help-item.is-active .vn-help-n { color: #fff; }
+
+/* Farsi */
+html[dir="rtl"] .vn-help-title, html[dir="rtl"] .vn-help-heading, html[dir="rtl"] .vn-help-label { letter-spacing: 0; }
+html[dir="rtl"] .vn-help-title { line-height: 1.35; }
+html[dir="rtl"] .vn-help-logo { direction: ltr; }
+html[dir="rtl"] .vn-help-corner { border-right: 0; border-left: 1.5px solid #925fbf; }
+html[dir="rtl"] .vn-help-item.is-active .vn-help-item-head, html[dir="rtl"] .vn-help-item.is-active .vn-help-body { transform: translateX(-16px); }
+
+@media (max-width: 809px) {
+  .vn-help { padding: 32px 24px 50px; }
+  .vn-help-logo { font-size: 40px; }
+  .vn-help-logo sup { font-size: 12px; }
+  .vn-help-item { padding: 20px 0 22px; }
+  .vn-help-num { font-size: 13px; }
+  .vn-help-item.is-active .vn-help-num { font-size: 14px; }
+  .vn-help-item.is-active .vn-help-item-head, .vn-help-item.is-active .vn-help-body { transform: translateX(8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vn-help-item-head, .vn-help-body, .vn-help-title { transition: none; }
+}
