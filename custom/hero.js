@@ -57,13 +57,23 @@
     });
   }
 
+  // Floating "Free Consultation" button: the Framer export has no valid link → send it to the Contact page
+  function fixConsultation() {
+    document.querySelectorAll('.framer-1pudmrv-container a').forEach(function (a) {
+      if (a.getAttribute('href') === '/contact.html') return;
+      a.setAttribute('href', '/contact.html');
+      a.removeAttribute('target');
+    });
+  }
+
   function start() {
     place();
+    fixConsultation();
     var pending = false;
     new MutationObserver(function () {
       if (pending) return;
       pending = true;
-      setTimeout(function () { pending = false; place(); }, 200);
+      setTimeout(function () { pending = false; place(); fixConsultation(); }, 200);
     }).observe(document.body, { childList: true, subtree: true });
   }
 
