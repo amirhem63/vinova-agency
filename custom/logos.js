@@ -19,6 +19,7 @@
     { name: 'Holland Cooper', src: '/custom/logos/holland-cooper.png', h: 13 },
     { name: 'NHS', src: '/custom/logos/nhs.png', h: 30 },
     { name: 'Marex', src: '/custom/logos/marex.png', h: 30 },
+    { name: 'Compare the Market', src: '/custom/logos/comparethemarket.png', h: 40 },
     { name: 'Cartier', src: '/custom/logos/cartier.png', h: 34 }
   ];
 
