@@ -44,14 +44,18 @@
     mail.className = 'vn-menu-email';
     mail.href = 'mailto:' + EMAIL;
     mail.textContent = EMAIL;
+    // left: email + language switch; right: social icons
+    var left = document.createElement('div');
+    left.className = 'vn-menu-left';
+    left.appendChild(mail);
+    if (window.VinovaLang) left.appendChild(window.VinovaLang.makeSwitch('menu'));
     var right = document.createElement('div');
     right.className = 'vn-menu-right';
-    if (window.VinovaLang) right.appendChild(window.VinovaLang.makeSwitch('menu'));
     var socials = document.createElement('div');
     socials.className = 'vn-menu-social';
     SOCIAL.forEach(function (it) { socials.appendChild(iconLink(it, 24, 'vn-menu-social-link')); });
     right.appendChild(socials);
-    bottom.appendChild(mail);
+    bottom.appendChild(left);
     bottom.appendChild(right);
 
     panel.appendChild(bottom);
